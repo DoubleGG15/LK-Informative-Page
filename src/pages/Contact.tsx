@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { MapPin, Phone, Mail, Clock, MessageCircle, ExternalLink } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, MessageCircle, ExternalLink, Loader2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { translations } from '../data';
+import { supabase } from '../lib/supabase';
 
 export default function Contact() {
   const { language } = useApp();
@@ -25,14 +26,27 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+      setSubmitMessage(t.contact.form.error);
+      return;
+    }
     setIsSubmitting(true);
     setSubmitMessage('');
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const { error } = await supabase.from('contact_messages').insert({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        message: formData.message.trim(),
+      });
+      if (error) throw error;
       setSubmitMessage(t.contact.form.success);
       setFormData({ name: '', email: '', message: '' });
       setTimeout(() => setSubmitMessage(''), 5000);
-    }, 1500);
+    } catch {
+      setSubmitMessage(t.contact.form.error);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const openWhatsApp = () => window.open('https://wa.me/50495330131', '_blank');
@@ -68,7 +82,7 @@ export default function Contact() {
                 </button>
               </div>
               <div className="rounded-2xl overflow-hidden shadow-lg">
-                <iframe src="https://maps.google.com/maps?q=15.8477,-87.9519&hl=es&z=16&output=embed" width="100%" height="256" style={{ border: 0 }} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" title="School location"></iframe>
+                <iframe src="https://maps.google.com/maps?q=15.8477,-87.9519&t=&z=16&ie=UTF8&iwloc=&output=embed" width="100%" height="256" className="rounded-t-xl" style={{ border: 0 }} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" title="School location"></iframe>
                 <a href="https://maps.app.goo.gl/3veFD2nZ4izDBUx69" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center space-x-2 w-full py-3 bg-[#FFCC33] text-[#3D52A0] font-semibold hover:bg-[#FFCC33]/90 transition-colors">
                   <MapPin className="h-5 w-5" />
                   <span>{language === 'es' ? 'Ver en Google Maps' : 'View on Google Maps'}</span>
@@ -104,10 +118,13 @@ export default function Contact() {
                   className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 focus:ring-2 focus:ring-[#3D52A0] focus:border-transparent outline-none transition-all resize-none"
                 ></textarea>
               </div>
-              <button type="submit" disabled={isSubmitting} className="w-full px-8 py-4 bg-gradient-to-r from-[#3D52A0] to-[#FFCC33] text-white font-semibold rounded-lg hover:shadow-xl transform hover:scale-105 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none">
-                {isSubmitting ? t.contact.form.sending : t.contact.form.submit}
+              <button type="submit" disabled={isSubmitting} className="w-full px-8 py-4 bg-gradient-to-r from-[#3D52A0] to-[#FFCC33] text-white font-semibold rounded-lg hover:shadow-xl transform hover:scale-105 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center space-x-2">
+                {isSubmitting && <Loader2 className="h-5 w-5 animate-spin" />}
+                <span>{isSubmitting ? t.contact.form.sending : t.contact.form.submit}</span>
               </button>
-              {submitMessage && <p className="mt-4 text-center text-green-600 dark:text-green-400 font-semibold">{submitMessage}</p>}
+              {submitMessage && (
+                <p className={`mt-4 text-center font-semibold ${submitMessage === t.contact.form.success ? 'text-green-600 dark:text-green-400' : 'text-red-400'}`}>{submitMessage}</p>
+              )}
             </form>
           </div>
         </div>

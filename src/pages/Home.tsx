@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, BookOpen, Target, Heart, Award, Users, Newspaper } from 'lucide-react';
+import heroBg from '../assets/images/students_homepage_background_Image.jpeg';
 import { useApp } from '../context/AppContext';
 import { translations, newsItems } from '../data';
 
@@ -24,7 +25,11 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-[#3D52A0] via-[#ADBBDA] to-[#FFCC33] dark:from-[#1e293b] dark:via-[#334155] dark:to-[#1e293b] pt-20">
+      <section
+        className="relative min-h-screen flex items-center justify-center bg-cover bg-center pt-20"
+        style={{ backgroundImage: `url(${heroBg})` }}
+      >
+        <div className="absolute inset-0 bg-[#3D52A0]/75 dark:bg-gray-900/85 mix-blend-multiply"></div>
         <div className="relative z-10 text-center px-4 max-w-5xl mx-auto py-20">
           <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-[#3D52A0] to-[#FFCC33] rounded-2xl flex items-center justify-center transform hover:scale-110 transition-transform shadow-2xl">
             <BookOpen className="h-14 w-14 text-white" />
@@ -40,7 +45,7 @@ export default function Home() {
           </p>
           <Link
             to="/academics"
-            className="px-8 py-4 bg-[#FFCC33] text-[#3D52A0] text-lg font-bold rounded-full hover:shadow-2xl transform hover:scale-105 transition-all inline-flex items-center space-x-2"
+            className="inline-flex items-center space-x-2 px-8 py-3 bg-[#FFCC33] text-[#3D52A0] font-bold rounded-xl shadow-[0_5px_0_0_#b48c18] hover:shadow-[0_15px_30px_rgba(255,204,51,0.4)] hover:-translate-y-2 transition-all duration-300"
           >
             <span>{t.hero.cta}</span>
             <ChevronDown className="h-5 w-5" />
