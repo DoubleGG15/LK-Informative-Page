@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, BookOpen, Target, Heart, Award, Users, Newspaper } from 'lucide-react';
-import heroBg from '../assets/images/students_homepage_background_Image.jpeg';
+import heroBg from '../assets/images/students_homepage_background_Image.jpg';
 import { useApp } from '../context/AppContext';
 import { translations, newsItems } from '../data';
 
