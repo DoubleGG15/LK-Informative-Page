@@ -1,7 +1,10 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronDown, BookOpen, Target, Heart, Award, Users, Newspaper } from 'lucide-react';
+import { ChevronDown, BookOpen, Award, Users, Newspaper, Heart } from 'lucide-react';
 import heroBg from '../assets/images/students_homepage_background_Image.jpg';
+import founderImg from '../assets/images/fundadora.png';
+import missionIcon from '../assets/icons/bullseye-arrow.svg';
+import visionIcon from '../assets/icons/binoculars.svg';
 import { useApp } from '../context/AppContext';
 import { translations, newsItems } from '../data';
 
@@ -63,7 +66,7 @@ export default function Home() {
             <div className="bg-gradient-to-br from-[#3D52A0] to-[#7091E6] p-8 md:p-10 rounded-2xl shadow-xl hover:shadow-2xl transition-shadow text-white">
               <div className="flex items-center space-x-3 mb-6">
                 <div className="p-3 bg-white/20 rounded-full backdrop-blur-sm">
-                  <Target className="h-8 w-8 text-white" />
+                  <img src={missionIcon} alt="Mission" className="h-8 w-8" />
                 </div>
                 <h3 className="text-3xl font-bold">{t.mission.missionTitle}</h3>
               </div>
@@ -72,7 +75,7 @@ export default function Home() {
             <div className="bg-gradient-to-br from-[#ADBBDA] to-[#FFCC33] p-8 md:p-10 rounded-2xl shadow-xl hover:shadow-2xl transition-shadow">
               <div className="flex items-center space-x-3 mb-6">
                 <div className="p-3 bg-white/50 rounded-full">
-                  <Heart className="h-8 w-8 text-[#3D52A0]" />
+                  <img src={visionIcon} alt="Vision" className="h-8 w-8" />
                 </div>
                 <h3 className="text-3xl font-bold text-[#3D52A0]">{t.mission.visionTitle}</h3>
               </div>
@@ -109,11 +112,8 @@ export default function Home() {
             </div>
             <div className="relative">
               <div className="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-2xl">
-                <div className="relative h-80 rounded-xl overflow-hidden mb-6 bg-gray-100 dark:bg-gray-700 flex items-center justify-center">
-                  <img src="/founder-photo.jpg" alt={t.history.founder} className="w-full h-full object-cover" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
-                  <div className="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-500 pointer-events-none">
-                    <Users className="h-20 w-20 opacity-40" />
-                  </div>
+                <div className="relative h-80 rounded-xl overflow-hidden mb-6 bg-gray-100 dark:bg-gray-700">
+                  <img src={founderImg} alt={t.history.founder} className="object-cover w-full h-full rounded-xl" />
                 </div>
                 <div className="text-center">
                   <p className="text-xl font-bold text-[#3D52A0] dark:text-[#7091E6] mb-2">{t.history.founder}</p>

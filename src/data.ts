@@ -1,3 +1,7 @@
+import spellingBeeWinners from './assets/images/spellingBee_winners.jpg';
+import visitaRecyproco from './assets/images/visitaDe_recyproco.jpg';
+import scienceFairWinners from './assets/images/scienceFair_winners.jpg';
+
 export type Language = 'es' | 'en';
 
 export const translations = {
@@ -354,36 +358,36 @@ export const translations = {
 export const newsItems = [
   {
     id: 1,
-    title: 'Celebración del Día del Idioma',
-    titleEn: 'Language Day Celebration',
+    title: '¡Ganadores del Spelling Bee 2026!',
+    titleEn: 'Spelling Bee Winners 2026!',
     description:
-      'Nuestros alumnos demostraron su talento literario y habilidades de oratoria en una jornada llena de arte y expresión.',
+      'Felicitamos a nuestros talentosos estudiantes por su destacada participación en la competencia de deletreo en inglés. En Little Kings Bilingual School potenciamos el dominio del idioma inglés desde temprana edad con excelencia académica.',
     descriptionEn:
-      'Our students showcased their literary talent and public speaking skills in a day full of art and expression.',
-    date: '2024-09-20',
-    image: '/news-idioma.jpg',
+      'We congratulate our talented students for their outstanding performance in the English spelling competition. At Little Kings Bilingual School, we foster English language mastery from an early age with academic excellence.',
+    date: '2026-08-07',
+    image: spellingBeeWinners,
   },
   {
     id: 2,
-    title: 'Campaña de Reciclaje',
-    titleEn: 'Student Recycling Campaign',
+    title: 'Visita Educativa de RECYPROCO',
+    titleEn: 'Educational Visit from RECYPROCO',
     description:
-      'Fomentando la conciencia ambiental, nuestros estudiantes lideraron una campaña de reciclaje para cuidar nuestro planeta.',
+      '¡Nuestro planeta nos necesita! Recibimos a la empresa RECYPROCO para educar y acompañar a los líderes ambientales del futuro, reafirmando nuestro compromiso con la formación en valores y el cuidado del medio ambiente.',
     descriptionEn:
-      'Fostering environmental awareness, our students led a recycling campaign to care for our planet.',
-    date: '2024-08-15',
-    image: '/news-reciclaje.jpg',
+      'Our planet needs us! We hosted RECYPROCO to educate and support the environmental leaders of the future, reaffirming our commitment to value-based education and caring for the environment.',
+    date: '2026-08-06',
+    image: visitaRecyproco,
   },
   {
     id: 3,
-    title: 'Feria de Ciencias',
-    titleEn: 'Science Fair',
+    title: 'Feria de Ciencias e Innovación',
+    titleEn: 'Science and Innovation Fair',
     description:
-      'Proyectos creativos y experimentos sorprendentes presentados por nuestros estudiantes de primaria y secundaria.',
+      'Orgullosos de nuestros jóvenes científicos. Los estudiantes demostraron su creatividad, pensamiento crítico y pasión por la investigación a través de innovadores proyectos de ciencia y tecnología.',
     descriptionEn:
-      'Creative projects and amazing experiments presented by our primary and secondary students.',
-    date: '2024-07-10',
-    image: '/news-ciencia.jpg',
+      'Proud of our young scientists. Students demonstrated their creativity, critical thinking, and passion for research through innovative science and technology projects.',
+    date: '2026-06-05',
+    image: scienceFairWinners,
   },
 ];
 
