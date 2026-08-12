@@ -37,7 +37,6 @@ const menuItems: MenuItem[] = [
     labelEn: 'Admissions',
     to: '/admissions',
     sub: [
-      { labelEs: 'Precios', labelEn: 'Prices', anchor: 'prices' },
       { labelEs: 'Uniformes', labelEn: 'Uniforms', anchor: 'uniforms' },
       { labelEs: 'Pagos', labelEn: 'Payments', anchor: 'payments' },
     ],
