@@ -36,7 +36,7 @@ export const translations = {
     },
     history: {
       title: 'Nuestra Historia',
-      text: 'La escuela fue fundada en el año 2003 por nuestra fundadora Lic. Maricela Victoria Hernández. Inició con 9 estudiantes de preescolar y actualmente contamos con más de 120 estudiantes.',
+      text: 'La escuela fue establecida en el año 2003 por nuestra fundadora Lic. Maricela Victoria Hernández. Inició con 9 estudiantes de preescolar y actualmente contamos con más de 120 estudiantes.',
       library:
         'Contamos con una librería amplia con espacio para que los estudiantes lean si lo desean, y un laboratorio de cómputo donde se imparten las clases de robótica.',
       founder: 'Fundadora: Lic. Maricela Victoria Hernández',
