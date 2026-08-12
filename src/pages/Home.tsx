@@ -111,11 +111,9 @@ export default function Home() {
               </div>
             </div>
             <div className="relative">
-              <div className="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-2xl">
-                <div className="relative h-80 rounded-xl overflow-hidden mb-6 bg-gray-100 dark:bg-gray-700">
-                  <img src={founderImg} alt={t.history.founder} className="object-cover w-full h-full rounded-xl" />
-                </div>
-                <div className="text-center">
+              <div className="max-w-sm mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden">
+                <img src={founderImg} alt={t.history.founder} className="w-full h-80 object-cover object-top rounded-t-2xl" />
+                <div className="p-6 text-center">
                   <p className="text-xl font-bold text-[#3D52A0] dark:text-[#7091E6] mb-2">{t.history.founder}</p>
                   <p className="text-gray-600 dark:text-gray-400">{language === 'es' ? 'Visión, dedicación y compromiso' : 'Vision, dedication and commitment'}</p>
                 </div>
